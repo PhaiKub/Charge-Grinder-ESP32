@@ -356,16 +356,14 @@ def get_fuse_inventory():
         print("scrolling down")
         gui.scroll(-2)
         time.sleep(0.3)
-        if abs(700 - get_scrolly_position()) < 5:
-            break
 
         frame = screenshot(region=REG["fuse_shelf"])
         # cv2.imwrite(f"data/fuse_shelf/{time.time()}.png", frame)  # DEBUG
         frames.append(frame)
-
-        if scroll_count > 134: # quiz: what assumption leads to this number?
-            break
         scroll_count += 1
+
+        if abs(700 - get_scrolly_position()) < 5 or scroll_count >= 135:
+            break
 
     height, width = frames[0].shape[:2]
     offsets = [0]

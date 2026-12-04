@@ -74,14 +74,20 @@ def event():
                 prob: now.button(prob, "probs")
                 for prob in PROBS
             }
+            print("Initial event probability matches:", matches)
+
             if any(matches.values()):
                 for prob in PROBS:
                     if not now_click.button(prob, "probs"):
+                        print(f"No {prob} probability option found")
                         continue
                     
                     if click.button("Commence"):
+                        print(f"Confirmed {prob} probability option")
                         time.sleep(2)
                         break
+            else:
+                print("No event probability options found")
         
         if now_click.button("Continue"):
             connection()
